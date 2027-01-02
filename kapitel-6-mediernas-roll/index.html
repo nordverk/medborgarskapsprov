@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/zh/ch06.mp3" style="width:100%"></audio></p>
 <section><h2>表达与出版自由</h2><p>基本法保护言论和出版自由，禁止事前审查。自由有界限：诽谤、煽动仇恨等言论可能违法，每家媒体有负责出版人承担法律责任。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><section><h2>公开原则与消息来源</h2><p>公开原则让你有权查阅当局的公共文件，保密为例外。向媒体提供消息受消息自由保护，记者通常必须保护匿名消息来源的身份。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><section><h2>公共服务媒体</h2><p>SVT、SR和UR是公共服务媒体，通过税收筹资，须独立于政府和商业利益，为所有人提供新闻、文化和教育节目，并接受审查委员会监督。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><section><h2>商业媒体与广告</h2><p>许多报纸、频道和网站靠广告和订阅收入。广告必须能与新闻区分，网红推广须标明广告；烟草和面向儿童的某些广告受限制。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><section><h2>媒体的民主作用</h2><p>媒体报道新闻、审查掌权者、提供辩论平台并影响公众议程。地方媒体监督市镇政治。没有自由独立的媒体，选民难以作出知情选择。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><section><h2>虚假信息与来源批判</h2><p>错误信息可能是无意的，虚假信息则故意误导。分享前检查来源、日期、作者和其他媒体是否报道相同内容，警惕煽情标题和合成图片。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><section><h2>社交媒体与算法</h2><p>社交平台用算法决定你看到什么，可能形成只接触相似观点的过滤气泡。版权、个人数据和诽谤规则在网上同样适用，分享即承担责任。批判地使用媒体、核查信息来源，有助于你作出知情决定，并参与民主社会的公共讨论。</p></section><h2>练习题示例</h2><ol><li>Vad innebär yttrandefrihet?</li><li>Vad skyddar tryckfriheten?</li><li>Vad ger offentlighetsprincipen dig rätt till?</li><li>Vad är meddelarfrihet?</li><li>Vad innebär källskydd?</li><li>Vem har det juridiska ansvaret för innehållet i en tidning?</li><li>Vad är censur?</li><li>Vilka är public service-bolag i Sverige?</li><li>Hur finansieras public service i Sverige i dag?</li><li>Vad betyder att public service ska vara oberoende?</li></ol>
 <p><a href="/medborgarskapsprov/">开始练习本章80题</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

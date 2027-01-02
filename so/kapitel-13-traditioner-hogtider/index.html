@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/so/ch13.mp3" style="width:100%"></audio></p>
 <section><h2>Kirismaska</h2><p>Kirismaska Iswiidhan wuxuu ku salaysan yahay 24-ka Diseembar: julbord, hadiyado, iyo barnaamijka gaarka ah ee Disney 3-da galabnimo. Santa, geedka, rootiga sinjibiilka iyo glögg waa kuwo caadi ah.</p></section><section><h2>Bartamaha xagaaga (Midsummer)</h2><p>Fiidka Bartamaha xagaagu waa Jimco dhammaadka Juun, iyadoo lagu ciyaaro tiirka maypole-ka, ubaxyo madaxa la saarto, kalluun herring oo la shiilay, baradho cusub iyo strawberries.</p></section><section><h2>Istar (Easter) iyo Habeenka Walpurgis</h2><p>Istar wuxuu ka kooban yahay Jimcaha Wanaagsan, Sabtida Barakaysan iyo Axadda Istar; carruurtu waxay xirtaan dhar saaxirada Istar. 30-ka Abriil, dababka Walpurgis waxay soo dhaweeyaan gu&#x27;ga.</p></section><section><h2>Lucia iyo Advent</h2><p>13-ka Diseembar, Lucia oo caddaan xiran oo taaj shumac leh ayaa hoggaamisa socod heesaya. Afarta Axadood ee Advent waxaa lagu shidaa shumacyo waxaana la cunaa rooti safroon leh.</p></section><section><h2>Maalinta Qaranka iyo fasaxyada guud</h2><p>Maalinta Qaranka ee 6-da Juun waxay xusuusisaa doorashadii Gustav Vasa 1523 iyo dastuurkii 1809; waa fasax guud tan iyo 2005.</p></section><section><h2>Caadooyinka cuntada</h2><p>Semla Talaadada Shrove, waffles 25-ka Maarso, rootiga qorfe 4-ta Oktoobar, xafladaha crayfish-ka iyo surströmming Agoosto waxay cuntada ku xiraan xilliyada.</p></section><section><h2>Xafladaha nolosha</h2><p>Baabtiiska, xaqiijinta, qalin-jabinta, guurka iyo aasku waxay calaamad u yihiin marxaladaha nolosha. Qalin-jabiyeyaashu waxay xirtaan koofiyado caddaan waxayna raacaan baabuur waaweyn oo la qurxiyay.</p></section><h2>Su'aalo tusaale ah</h2><ol><li>När firas julafton i Sverige?</li><li>Vilken dag är viktigast i det svenska julfirandet?</li><li>Vad är julbord?</li><li>Vilken rätt är klassisk på julbordet?</li><li>Vad tittar många svenskar på klockan 15 på julafton?</li><li>När är luciadagen?</li><li>Vad bär lucian på huvudet?</li><li>Vad är en lussekatt?</li><li>Hur många söndagar har advent?</li><li>När firas midsommarafton?</li></ol>
 <p><a href="/medborgarskapsprov/so/">Ku tababaro dhammaan 80 su'aalood</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

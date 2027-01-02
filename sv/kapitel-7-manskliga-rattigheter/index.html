@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/sv/ch07.mp3" style="width:100%"></audio></p>
 <section><h2>Grunderna för mänskliga rättigheter</h2><p>Mänskliga rättigheter tillhör alla oavsett nationalitet, kön, religion eller inkomst. FN antog den allmänna förklaringen 1948 och Sveriges grundlagar skyddar yttrande-, religions- och föreningsfriheten.</p></section><section><h2>Jämställdhet och icke-diskriminering</h2><p>Sveriges diskrimineringslag förbjuder diskriminering på sju grunder, inklusive kön, etnicitet, religion, funktionshinder, sexuell läggning och ålder, i arbete, utbildning, boende och tjänster. Jämställdhetsombudsmannen utreder klagomål.</p></section><section><h2>Barns rättigheter</h2><p>FN:s konvention om barnets rättigheter blev svensk lag den 1 januari 2020. Ett barn är under 18 år; barnets bästa måste komma i första hand, och barn får uttrycka åsikter och måste skyddas från våld.</p></section><section><h2>Demokratiska rättigheter och öppenhet</h2><p>Svenska medborgare som är 18 år och äldre har allmän och lika rösträtt i riksdagsval. Offentlighetsprincipen låter normalt människor inspektera officiella handlingar, medan pressfrihet hjälper till att granska makten.</p></section><section><h2>Minoriteter och ursprungsbefolkningar</h2><p>Samerna är Sveriges urbefolkning. Sverige erkänner fem nationella minoriteter: samer, sverigefinnar, tornedalingar, romer och judar, vars språk får officiellt skydd och vissa nyttjanderätter.</p></section><section><h2>Rättssäkerhet och personlig säkerhet</h2><p>I Sverige anses en person vara oskyldig tills han döms av domstol. Tortyr och dödsstraff är förbjudna, frihetsberövande kräver laglig grund och åtalade har rätt till en rättvis rättegång och, när det behövs, försvarare.</p></section><section><h2>Religionsfrihet och familjeliv</h2><p>Alla har religionsfrihet: att utöva, byta eller inte ha någon religion. Svenska kyrkan separerades från staten år 2000. Samkönade par har kunnat gifta sig sedan 2009 och privat- och familjeliv skyddas.</p></section><h2>Exempelfrågor</h2><ol><li>Vilket år antog FN den allmänna förklaringen om de mänskliga rättigheterna?</li><li>Vad innebär det att mänskliga rättigheter är universella?</li><li>Vilken svensk grundlag skyddar bland annat yttrande- och religionsfrihet?</li><li>En arbetsgivare avvisar en sökande enbart på grund av hennes religion. Vilken lag kan vara aktuell?</li><li>Hur många diskrimineringsgrunder finns i diskrimineringslagen?</li><li>Vilken av följande är en diskrimineringsgrund i svensk lag?</li><li>Vart kan man vända sig med en anmälan om diskriminering?</li><li>Från vilket år är barnkonventionen svensk lag?</li><li>Enligt barnkonventionen, vilken åldersgräns definierar ett barn?</li><li>Vad ska vara en primär utgångspunkt i beslut som rör barn?</li></ol>
 <p><a href="/medborgarskapsprov/sv/">Öva alla 80 frågor</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

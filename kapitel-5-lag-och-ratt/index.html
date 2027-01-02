@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/zh/ch05.mp3" style="width:100%"></audio></p>
 <section><h2>四部基本法</h2><p>瑞典有四部基本法：政府组织法、王位继承法、出版自由法和言论自由基本法。它们高于普通法律，修改需议会两次表决且中间隔一次选举。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><section><h2>法院系统</h2><p>普通法院审理刑事和民事案件：地方法院一审、上诉法院二审、最高法院终审。行政法院处理个人与当局之间的争议，另有上诉与最高行政法院。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><section><h2>从报案到判决</h2><p>警察调查犯罪，检察官决定是否起诉并在法庭代表国家。被告可获得辩护律师，法院独立审判；在判决有罪前，被告被视为无罪。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><section><h2>刑罚与年龄</h2><p>一般15岁起负刑事责任，14岁者犯特别严重罪行也可被判刑。刑罚包括罚款、缓刑、社区服务和监禁，法院根据罪行严重程度和个人情况量刑，并可判令赔偿受害者损失。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><section><h2>权利与平等</h2><p>法律面前人人平等。歧视法禁止基于性别、族裔、宗教、残疾、性取向、年龄等理由的歧视。议会监察专员监督当局是否依法行事。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><section><h2>民事与刑事</h2><p>刑法处理盗窃、诈骗等犯罪，由国家起诉。民法处理私人之间的争议，如合同、债务和邻里纠纷；无力偿债的追讨可经执行局进行。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><section><h2>日常法律</h2><p>酒驾血液酒精浓度达到0.2‰即违法。正当防卫须与攻击相称。公众通行权允许在自然中行走，但须尊重他人、动物和财产，不可进入住宅庭院。了解这些规则有助于你在遇到问题时知道自己的权利，并向正确的机构寻求帮助和支持。</p></section><h2>练习题示例</h2><ol><li>Hur många grundlagar har Sverige?</li><li>Vilken grundlag beskriver hur Sverige ska styras och medborgarnas fri- och rättigheter?</li><li>Vad skyddar yttrandefrihetsgrundlagen främst?</li><li>Vad handlar tryckfrihetsförordningen om?</li><li>Vad reglerar successionsordningen?</li><li>Vem stiftar lagar i Sverige?</li><li>Vad betyder att domstolarna är oberoende?</li><li>Var börjar de flesta brottmål?</li><li>Till vilken domstol överklagar man normalt en tingsrättsdom?</li><li>Vad är Högsta domstolens viktigaste uppgift?</li></ol>
 <p><a href="/medborgarskapsprov/">开始练习本章80题</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>
