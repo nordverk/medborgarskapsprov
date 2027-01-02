@@ -301,7 +301,7 @@ function parseProgressCode(raw){const m=String(raw||"").trim().match(/MBP1\.([A-
   ns[q.id]={wrong:Math.max(0,+v[0]||0),marked:!!v[1],step:+v[2]||0,due:+v[3]||Date.now()}}
  return{prog:np,srs:ns,audioPos:(d.a&&typeof d.a==="object")?d.a:{},lang:d.lang,mode:d.mode,rand:d.rand}}
 function qTrans(q){const L=uiLang;if(L==="sv")return[null,null,q.explain_sv||null];return[q["q_"+L]||q.q_en,q["options_"+L]||q.options_en,q["explain_"+L]||q.explain_en]}
-function record(q,ok){const p=prog[q.id]||{n:0,right:0};p.n++;if(ok)p.right++;prog[q.id]=p;store("prog",prog);
+function record(q,ok){if(typeof nvStats!=="undefined")if(!ok)nvStats.error("ch"+q.ch);const p=prog[q.id]||{n:0,right:0};p.n++;if(ok)p.right++;prog[q.id]=p;store("prog",prog);
  if(!ok){const s=srs[q.id]||{wrong:0,marked:false,step:0,due:Date.now()};s.wrong++;s.step=0;s.due=Date.now()+864e5;srs[q.id]=s;store("srs",srs)}}
 function renderChrome(){document.documentElement.lang=uiLang;document.documentElement.dir=(uiLang==="ar"||uiLang==="fa")?"rtl":"ltr";if(uiLang==="sv")mode="sv";
  $("#h-title").textContent=t().title;$("#h-sub").textContent=t().sub;
@@ -346,7 +346,7 @@ function viewChapters(){
 function drawProportional(n){if(n>=allQ.length)return shuffle(allQ.slice());const total=allQ.length;let quotas=DATA.chapters.map(c=>{const exact=n*c.questions.length/total;return{c,floor:Math.floor(exact),frac:exact-Math.floor(exact)}});let left=n-quotas.reduce((a,x)=>a+x.floor,0);quotas.slice().sort((a,b)=>b.frac-a.frac).forEach(x=>{if(left>0){x.floor++;left--}});let pool=[];quotas.forEach(x=>{pool=pool.concat(shuffle(x.c.questions.slice()).slice(0,x.floor))});return shuffle(pool)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let session=null;
-function startSession(qs,kind){session={qs,i:0,answers:{},judged:{},kind,showTrans:mode==="learn",start:Date.now(),deadline:kind==="mock"?Date.now()+90*60*1000:null};renderSession();
+function startSession(qs,kind){if(typeof nvStats!=="undefined")nvStats.startTask(kind);session={qs,i:0,answers:{},judged:{},kind,showTrans:mode==="learn",start:Date.now(),deadline:kind==="mock"?Date.now()+90*60*1000:null};renderSession();
  if(kind==="mock"){clearInterval(window.__timer);window.__timer=setInterval(()=>{if(!session||session.kind!=="mock"){clearInterval(window.__timer);return}const el=$("#timer");if(el)el.textContent=t().timeleft+" "+fmtTime(session.deadline-Date.now());if(Date.now()>=session.deadline){clearInterval(window.__timer);submitMock(true)}},1000)}}
 function fmtTime(ms){ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return m+":"+String(s).padStart(2,"0")}
 function renderSession(){
@@ -372,7 +372,7 @@ function renderSession(){
  h+='</div>';$("#main").innerHTML=h;
  document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{const i=+b.dataset.opt;
   if(s.kind==="mock"){s.answers[q.id]=i;renderSession();return}
-  if(s.judged[q.id]!==undefined)return;s.judged[q.id]=i;s.answers[q.id]=i;record(q,i===q.answer);renderSession();
+  if(s.judged[q.id]!==undefined)return;s.judged[q.id]=i;s.answers[q.id]=i;record(q,i===q.answer);if(typeof nvStats!=="undefined")if(s.kind!=="mock"&&!s._nvd&&Object.keys(s.judged).length>=s.qs.length){s._nvd=1;nvStats.complete("practice")}renderSession();
   const el=document.querySelector(".explain");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})});
  const tr=$("#trans");if(tr)tr.onclick=()=>{s.showTrans=!s.showTrans;renderSession()};
  $("#prev").onclick=()=>{s.i--;s.showTrans=mode==="learn";renderSession()};
@@ -390,7 +390,7 @@ function confirmSubmit(){const s=session,un=s.qs.filter(q=>s.answers[q.id]===und
  const m=document.createElement("div");m.className="modal";m.innerHTML='<div class="box"><p>'+t().answered+" "+(s.qs.length-un)+"/"+s.qs.length+" · "+t().unanswered+" "+un+'</p>'+(un?'<label><input type="checkbox" id="addwrong" checked> '+t().addwrong.replace("N",un)+'</label>':"")+'<div class="bar"><button class="green" id="do">'+t().submit+'</button><button id="no">'+t().cancel+'</button></div></div>';
  document.body.appendChild(m);m.querySelector("#no").onclick=()=>m.remove();
  m.querySelector("#do").onclick=()=>{const add=m.querySelector("#addwrong");submitMock(false,add&&add.checked);m.remove()}}
-function submitMock(auto,addWrong=true){const s=session;clearInterval(window.__timer);let score=0;const byCh={};
+function submitMock(auto,addWrong=true){if(typeof nvStats!=="undefined")nvStats.complete("mock");const s=session;clearInterval(window.__timer);let score=0;const byCh={};
  s.qs.forEach(q=>{const ok=s.answers[q.id]===q.answer;if(ok)score++;record(q,ok);
   if(s.answers[q.id]===undefined&&addWrong){const r=srs[q.id]||{wrong:0,marked:false,step:0,due:Date.now()};r.wrong++;r.due=Date.now()+864e5;srs[q.id]=r}
   byCh[q.ch]=byCh[q.ch]||{n:0,ok:0};byCh[q.ch].n++;if(ok)byCh[q.ch].ok++});
@@ -434,12 +434,13 @@ function viewWrong(){const now=Date.now();const ids=Object.keys(srs).filter(id=>
  refreshWrongAudioUI();
  $("#clear").onclick=()=>{if(confirm(t().confirmclear)){stopWrongAudio();srs={};store("srs",srs);viewWrong()}};
  const rv=$("#review");if(rv)rv.onclick=()=>startSession(shuffle(due.map(id=>byId[id])),"practice")}
+const nvPriv={"zh": "本站收集匿名汇总统计（停留时长、功能使用、设备类型、语言与国家），不保存 IP 或身份信息；站长自己的访问不计入。", "en": "Anonymous aggregate statistics (dwell time, feature use, device type, language and country) are collected; no IP address or identity is stored, and the site owner's own visits are excluded.", "sv": "Anonym sammanställd statistik (besökstid, funktionsanvändning, enhetstyp, språk och land) samlas in; ingen IP-adress eller identitet lagras, och sajtägarens egna besök räknas inte.", "ar": "تُجمع إحصاءات مجهولة مجمّعة (مدة البقاء واستخدام الميزات ونوع الجهاز واللغة والبلد)؛ ولا يُحفظ عنوان IP أو أي هوية، وتُستبعد زيارات مالك الموقع نفسه.", "fa": "آمار ناشناس و تجمیعی (مدت ماندن، استفاده از امکانات، نوع دستگاه، زبان و کشور) جمع‌آوری می‌شود؛ هیچ نشانی IP یا هویتی ذخیره نمی‌شود و بازدیدهای خودِ صاحب سایت شمرده نمی‌شود.", "so": "Waxaa la ururiyaa tirakoob guud oo aan magac lahayn (waqtiga joogitaanka, isticmaalka astaamaha, nooca qalabka, luqadda iyo dalka); IP ama aqoonsi lama kaydiyo, booqashada milkiilaha mareegtuna kuma jirto."};
 function viewInfo(){const info={
 zh:"<h2>考试信息</h2><p>2026年6月6日起，16–66岁申请瑞典国籍须证明瑞典语与瑞典社会知识；67岁以上豁免。社会知识可用 samhällskunskap 及格成绩替代。</p><p>考试为瑞典语、纸质、四选一，不能选语言。2026年8月15日试考60题/90分钟，及格线70%。下一次计划2027年4–5月，正式格式待 UHR 公布。2027年起每次2,000 kr。收到 Migrationsverket 通知信后才能报名。</p><p>学习材料《Sverige i fokus》13章，只有瑞典语版，UHR 官网免费下载。</p>",
 en:"<h2>Exam info</h2><p>From 6 June 2026, citizenship applicants aged 16–66 must show Swedish and civics knowledge; 67+ exempt. A passing samhällskunskap grade can replace the civics test.</p><p>The test is in Swedish, on paper, four options, no language choice. Pilot 15 Aug 2026: 60 questions/90 min, pass 70%. Next planned Apr–May 2027; official format pending. Fee 2,000 SEK from 2027. You register after a letter from Migrationsverket.</p><p>Study material <i>Sverige i fokus</i>, 13 chapters, Swedish only, free at UHR.</p>",
 ar:"<h2>معلومات الاختبار</h2><p>اعتبارًا من 6 يونيو 2026، يجب على المتقدمين للجنسية السويدية بين 16 و66 عامًا إثبات معرفتهم باللغة السويدية والمجتمع السويدي؛ ومن تجاوز 67 عامًا مُعفى. يمكن أن تحل درجة ناجحة في samhällskunskap محل اختبار المجتمع.</p><p>الاختبار بالسويدية، على الورق، أربعة خيارات، ولا يمكن اختيار اللغة. الاختبار التجريبي 15 أغسطس 2026: 60 سؤالًا/90 دقيقة، حد النجاح 70٪. التالي مخطط أبريل–مايو 2027 والصيغة الرسمية لم تُعلن بعد. الرسوم 2,000 كرونة من 2027. التسجيل بعد رسالة من Migrationsverket.</p><p>مادة الدراسة <i>Sverige i fokus</i>، 13 فصلًا، بالسويدية فقط، مجانية لدى UHR.</p>",
 fa:"<h2>اطلاعات آزمون</h2><p>از ۶ ژوئن ۲۰۲۶، متقاضیان شهروندی سوئد بین ۱۶ تا ۶۶ سال باید دانش زبان سوئدی و جامعه سوئد را ثابت کنند؛ بالای ۶۷ سال معاف‌اند. نمره قبولی samhällskunskap می‌تواند جایگزین آزمون جامعه شود.</p><p>آزمون به سوئدی، روی کاغذ، چهار گزینه‌ای است و انتخاب زبان ممکن نیست. آزمون آزمایشی ۱۵ اوت ۲۰۲۶: ۶۰ پرسش/۹۰ دقیقه، حد قبولی ۷۰٪. بعدی برای آوریل–مه ۲۰۲۷ برنامه‌ریزی شده و قالب رسمی هنوز اعلام نشده است. هزینه از ۲۰۲۷ مبلغ ۲٬۰۰۰ کرون است. ثبت‌نام پس از نامه Migrationsverket انجام می‌شود.</p><p>ماده مطالعه <i>Sverige i fokus</i>، ۱۳ فصل، فقط به سوئدی، رایگان نزد UHR.</p><p>ترجمه فارسی/دری این سایت ماشینی است و هنوز بازبینی گویشور بومی نشده است.</p>",so:"<h2>Macluumaadka imtixaanka</h2><p>Laga bilaabo 6 Juun 2026, codsadayaasha dhalashada Iswiidhan ee 16–66 jir waa inay muujiyaan aqoonta luqadda Iswiidishka iyo bulshada Iswiidhan; 67+ waa laga dhaafay. Darajo guulaysata oo samhällskunskap ah ayaa beddeli karta imtixaanka bulshada.</p><p>Imtixaanku waa Iswiidish, warqad, afar doorasho, luqad lama dooran karo. Tijaabadii 15 Agoosto 2026: 60 su'aalood/90 daqiiqo, xadka guusha 70%. Kan xiga waxaa la qorsheeyay Abriil–Maajo 2027, qaabka rasmiga ah weli lama shaacin. Kharashku waa 2,000 kr laga bilaabo 2027. Isdiiwaangelintu waa warqadda Migrationsverket ka dib.</p><p>Agabka waxbarashada <i>Sverige i fokus</i>, 13 cutub, Iswiidish oo keliya, bilaash UHR.</p><p>Turjumaadda Soomaaliga ee mareegtan waa mid mashiin oo aan weli dib-u-eegis marin.</p>",sv:"<h2>Om provet</h2><p>Från 6 juni 2026 ska sökande 16–66 år visa kunskaper i svenska och samhällskunskap; 67+ är undantagna. Godkänt betyg i samhällskunskap kan ersätta provet.</p><p>Provet är på svenska, på papper, fyra alternativ. Utprövning 15 aug 2026: 60 frågor/90 min, godkänt 70 %. Nästa planeras april–maj 2027. Avgift 2 000 kr från 2027. Anmälan efter brev från Migrationsverket.</p><p>Studiematerialet <i>Sverige i fokus</i>, 13 kapitel, gratis hos UHR.</p>"};
- $("#main").innerHTML='<div class="card">'+(info[uiLang]||info.en)+'<p><b>'+t().official+'</b><br><a href="https://www.uhr.se/medborgarskapsprovet" target="_blank" rel="noopener">UHR – Medborgarskapsprovet</a><br><a href="https://www.migrationsverket.se" target="_blank" rel="noopener">Migrationsverket</a></p><p class="muted">'+t().disclaimer+'</p></div>'}
+ $("#main").innerHTML='<div class="card">'+(info[uiLang]||info.en)+'<p><b>'+t().official+'</b><br><a href="https://www.uhr.se/medborgarskapsprovet" target="_blank" rel="noopener">UHR – Medborgarskapsprovet</a><br><a href="https://www.migrationsverket.se" target="_blank" rel="noopener">Migrationsverket</a></p><p class="muted">'+(nvPriv[uiLang]||nvPriv.en)+'</p><p class="muted">'+t().disclaimer+'</p></div>'}
 function reportLabel(id){return load("reports",{})[id]?t().sent:t().report}
 function refreshReportButtons(){document.querySelectorAll("[data-report-key]").forEach(b=>{b.textContent=reportLabel(b.dataset.reportKey)})}
 function reportDialog(q){const sent=load("reports",{});
@@ -464,5 +465,37 @@ var s=document.createElement("script");s.async=true;s.src="//gc.zgo.at/count.js"
 s.setAttribute("data-goatcounter",self?"https://nordverk-self.goatcounter.com/count":"https://medborgarskapsprov.goatcounter.com/count");
 document.body.appendChild(s)})();
 </script>
-</body>
+<script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body>
 </html>
