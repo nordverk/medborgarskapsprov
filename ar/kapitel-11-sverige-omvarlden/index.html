@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/ar/ch11.mp3" style="width:100%"></audio></p>
 <section><h2>عضوية الاتحاد الأوروبي</h2><p>صوتت السويد بنعم في استفتاء عام 1994 وانضمت إلى الاتحاد الأوروبي في 1 يناير 1995. ينتخب السويديون أعضاء البرلمان الأوروبي وتشارك السويد في صنع القرار في الاتحاد الأوروبي.</p></section><section><h2>الناتو والسياسة الأمنية</h2><p>بعد الغزو الروسي لأوكرانيا، تقدمت السويد بطلب للانضمام إلى حلف شمال الأطلسي في عام 2022 وانضمت في 7 مارس 2024، منهية بذلك حالة عدم الانحياز العسكري التي طال أمدها.</p></section><section><h2>الأمم المتحدة وعمل السلام</h2><p>انضمت السويد إلى الأمم المتحدة في عام 1946 وتساهم في حفظ السلام والمساعدات الإنسانية ونزع السلاح. شغل داغ همرشولد منصب الأمين العام للأمم المتحدة.</p></section><section><h2>التعاون الشمالي</h2><p>تتعاون السويد مع الدنمارك وفنلندا وأيسلندا والنرويج من خلال مجلس الشمال ومجلس الوزراء. يسمح اتحاد جوازات السفر الاسكندنافية بحرية الحركة.</p></section><section><h2>العملة والشنغن</h2><p>السويد تحتفظ بالكرونا. وقد رفض الناخبون اليورو في عام 2003. وقد طبقت السويد قواعد شنغن منذ عام 2001، دون مراقبة الحدود الداخلية عادة.</p></section><section><h2>التجارة والمساعدات</h2><p>السويد اقتصاد صغير مفتوح يعتمد على التصدير. تدير وكالة سيدا التعاون الإنمائي، إلى جانب الدعم الإنساني عبر الاتحاد الأوروبي والأمم المتحدة والمنظمات غير الحكومية.</p></section><section><h2>الخدمات الدبلوماسية والقنصلية</h2><p>وزارة الخارجية تقود السياسة الخارجية. تمثل السفارات والقنصليات السويد وتساعد المواطنين السويديين في الخارج.</p></section><h2>أسئلة نموذجية</h2><ol><li>När blev Sverige medlem i Europeiska unionen?</li><li>Vad hände i folkomröstningen om EU 1994?</li><li>När blev Sverige medlem i Nato?</li><li>Vilken politik lämnade Sverige när landet gick med i Nato?</li><li>När gick Sverige med i Förenta nationerna?</li><li>Vem var Dag Hammarskjöld?</li><li>Hur dog Dag Hammarskjöld 1961?</li><li>Vilka länder ingår i det nordiska samarbetet tillsammans med Sverige?</li><li>Vad gör Nordiska rådet?</li><li>Vad innebär den nordiska passunionen?</li></ol>
 <p><a href="/medborgarskapsprov/ar/">تدرب على كل الأسئلة الثمانين</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

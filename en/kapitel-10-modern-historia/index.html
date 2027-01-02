@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/en/ch10.mp3" style="width:100%"></audio></p>
 <section><h2>Change in the 1800s</h2><p>Sweden gained a new constitution in 1809, entered a union with Norway in 1814, and Bernadotte became King Karl XIV Johan. Elementary schooling began in 1842, industrialisation started, and many Swedes emigrated to North America.</p></section><section><h2>The democratic breakthrough</h2><p>In the early 1900s, labour and women&#x27;s movements drove democratic reform. Universal male suffrage was introduced, women&#x27;s suffrage was decided in 1919 and first used in 1921. The union with Norway dissolved peacefully in 1905.</p></section><section><h2>The people&#x27;s home and welfare state</h2><p>In 1932 Social Democrat Per Albin Hansson promoted the &#x27;people&#x27;s home&#x27;, where society cares for all like a family. The 1938 Saltsjöbaden Agreement founded the Swedish model of peaceful labour relations.</p></section><section><h2>World War II and neutrality</h2><p>During World War II Sweden remained neutral and did not fight directly, but mobilised defences, received refugees and faced pressure from belligerents. With industry intact, post-war growth and welfare reform accelerated.</p></section><section><h2>Post-war prosperity and reform</h2><p>In post-war decades Sweden built a modern welfare state with public health care, expanding education and pension reform. The Million Programme built about a million homes in 1965–75. Sweden switched to right-hand traffic in 1967.</p></section><section><h2>Turning points 1970–1990s</h2><p>The 1974 constitution confirmed parliamentary democracy with the monarch as head of state only. Prime Minister Olof Palme&#x27;s assassination in 1986 shocked Sweden. After an early-1990s crisis, Sweden joined the EU in 1995 but rejected the euro in 2003.</p></section><section><h2>From the 2000s to today</h2><p>The 2004 Indian Ocean tsunami killed many Swedish tourists. Large numbers of refugees arrived in 2015. Magdalena Andersson became the first female prime minister in 2021. After Russia invaded Ukraine, Sweden joined NATO in 2024.</p></section><section><h2>Culture and science</h2><p>Alfred Nobel invented dynamite and founded the Nobel Prizes. Selma Lagerlöf became the first woman to win the Nobel Prize in Literature in 1909. Astrid Lindgren&#x27;s Pippi Longstocking is world-famous, and Ingmar Bergman was a noted film director.</p></section><h2>Sample questions</h2><ol><li>Vilket år antogs regeringsformen som ersatte 1772 års regeringsform?</li><li>Vilket land var Sverige i union med 1814–1905?</li><li>Vem blev kung som Karl XIV Johan?</li><li>Vilket år beslutades om folkskola i Sverige?</li><li>Vart emigrerade de flesta svenskar som lämnade landet under 1800-talets senare del?</li><li>Vad var en viktig orsak till utvandringen på 1860-talet?</li><li>Vilket år upplöstes unionen med Norge?</li><li>Vilket år röstade kvinnor första gången i riksdagsval?</li><li>Vem förknippas med begreppet folkhemmet?</li><li>Vad reglerade Saltsjöbadsavtalet 1938 främst?</li></ol>
 <p><a href="/medborgarskapsprov/en/">Practice all 80 questions</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

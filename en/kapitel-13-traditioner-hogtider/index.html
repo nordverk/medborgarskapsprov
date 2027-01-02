@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/en/ch13.mp3" style="width:100%"></audio></p>
 <section><h2>Christmas</h2><p>Swedish Christmas centres on 24 December: julbord, presents, and the Disney special at 3 p.m. Santa, tree, gingerbread and glögg are typical.</p></section><section><h2>Midsummer</h2><p>Midsummer Eve falls on a Friday in late June, with maypole dancing, flower wreaths, pickled herring, new potatoes and strawberries.</p></section><section><h2>Easter and Walpurgis Night</h2><p>Easter includes Good Friday, Holy Saturday and Easter Sunday; children dress as Easter witches. On 30 April, Walpurgis bonfires welcome spring.</p></section><section><h2>Lucia and Advent</h2><p>On 13 December, Lucia in white with a candle crown leads a singing procession. Advent&#x27;s four Sundays feature candles and saffron buns.</p></section><section><h2>National Day and public holidays</h2><p>National Day on 6 June marks Gustav Vasa&#x27;s election in 1523 and the 1809 constitution; a public holiday since 2005.</p></section><section><h2>Food traditions</h2><p>Semla on Shrove Tuesday, waffles on 25 March, cinnamon buns on 4 October, crayfish parties and surströmming in August link food to seasons.</p></section><section><h2>Life ceremonies</h2><p>Baptism, confirmation, graduation, weddings and funerals mark life stages. Graduates wear white caps and ride decorated trucks.</p></section><h2>Sample questions</h2><ol><li>När firas julafton i Sverige?</li><li>Vilken dag är viktigast i det svenska julfirandet?</li><li>Vad är julbord?</li><li>Vilken rätt är klassisk på julbordet?</li><li>Vad tittar många svenskar på klockan 15 på julafton?</li><li>När är luciadagen?</li><li>Vad bär lucian på huvudet?</li><li>Vad är en lussekatt?</li><li>Hur många söndagar har advent?</li><li>När firas midsommarafton?</li></ol>
 <p><a href="/medborgarskapsprov/en/">Practice all 80 questions</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

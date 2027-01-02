@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/en/ch01.mp3" style="width:100%"></audio></p>
 <section><h2>Geography and population</h2><p>Sweden is in Northern Europe, covers about 450,000 km² and has about 10.6 million inhabitants. Most people live in the south and coastal cities; the north is sparsely populated. Stockholm is the capital and largest city.</p></section><section><h2>Neighbours and seas</h2><p>Norway lies to the west, Finland to the north-east and Denmark across the Öresund in the south. The Öresund Bridge links Malmö and Copenhagen. The Baltic Sea lies to the east, with extensive archipelagos.</p></section><section><h2>Nature and landscape</h2><p>Sweden has vast forests and many lakes. Vänern is the largest lake, Kebnekaise the highest mountain and Gotland the largest island. The far north has the midnight sun in summer and polar night in winter.</p></section><section><h2>Language and minorities</h2><p>Swedish is the official language. The five national minorities are Sami, Sweden Finns, Tornedalians, Roma and Jews. The Sami are also an Indigenous people.</p></section><section><h2>Symbols and celebrations</h2><p>The flag is blue with a yellow cross and National Day is 6 June. Midsummer is celebrated in late June around a maypole, while Lucia on 13 December brings candlelight and song in midwinter.</p></section><section><h2>Currency and the EU</h2><p>Sweden joined the EU in 1995 but still uses the Swedish krona, not the euro. Card and mobile payments dominate and cash is uncommon. The krona&#x27;s code is SEK.</p></section><section><h2>Public access to nature</h2><p>The right of public access lets people walk in forests, pick wild berries and mushrooms and camp briefly, provided they do not damage nature or disturb others. Private gardens are off limits.</p></section><section><h2>The welfare society</h2><p>Taxes fund healthcare, education and pensions, with an emphasis on equality and security. Parents share 480 days of parental leave, compulsory schooling is free and healthcare costs are capped.</p></section><h2>Sample questions</h2><ol><li>Vilken stad är Sveriges huvudstad?</li><li>Ungefär hur många invånare har Sverige?</li><li>Vilket land har landgräns mot Sverige i väster?</li><li>Öresundsbron förbinder Malmö med vilken stad?</li><li>Vilken är Sveriges största sjö?</li><li>Vilket är Sveriges högsta fjäll?</li><li>Vilken är Sveriges största ö?</li><li>Vilken är Sveriges näst största stad?</li><li>Vilken valuta används i Sverige?</li><li>En turist vill betala med euro i en svensk butik. Vad gäller oftast?</li></ol>
 <p><a href="/medborgarskapsprov/en/">Practice all 80 questions</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

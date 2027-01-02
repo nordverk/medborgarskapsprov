@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/en/ch07.mp3" style="width:100%"></audio></p>
 <section><h2>Foundations of human rights</h2><p>Human rights belong to everyone regardless of nationality, sex, religion or income. The UN adopted the Universal Declaration in 1948, and Sweden&#x27;s fundamental laws protect freedoms of expression, religion and association.</p></section><section><h2>Equality and non-discrimination</h2><p>Sweden&#x27;s Discrimination Act bans discrimination on seven grounds, including sex, ethnicity, religion, disability, sexual orientation and age, in work, education, housing and services. The Equality Ombudsman investigates complaints.</p></section><section><h2>Children&#x27;s rights</h2><p>The UN Convention on the Rights of the Child became Swedish law on 1 January 2020. A child is under 18; the child&#x27;s best interests must be a primary consideration, and children may express views and must be protected from violence.</p></section><section><h2>Democratic rights and openness</h2><p>Swedish citizens aged 18 and over have universal and equal voting rights in Riksdag elections. The principle of public access normally lets people inspect official documents, while press freedom helps scrutinise power.</p></section><section><h2>Minorities and Indigenous people</h2><p>The Sámi are Sweden&#x27;s Indigenous people. Sweden recognises five national minorities: Sámi, Sweden Finns, Tornedalians, Roma and Jews, whose languages receive official protection and certain rights of use.</p></section><section><h2>Rule of law and personal security</h2><p>In Sweden a person is presumed innocent until convicted by a court. Torture and the death penalty are prohibited, detention requires legal grounds, and defendants have a right to a fair trial and, when needed, defence counsel.</p></section><section><h2>Freedom of religion and family life</h2><p>Everyone has freedom of religion: to practise, change or have no religion. The Church of Sweden separated from the state in 2000. Same-sex couples have been able to marry since 2009, and private and family life are protected.</p></section><h2>Sample questions</h2><ol><li>Vilket år antog FN den allmänna förklaringen om de mänskliga rättigheterna?</li><li>Vad innebär det att mänskliga rättigheter är universella?</li><li>Vilken svensk grundlag skyddar bland annat yttrande- och religionsfrihet?</li><li>En arbetsgivare avvisar en sökande enbart på grund av hennes religion. Vilken lag kan vara aktuell?</li><li>Hur många diskrimineringsgrunder finns i diskrimineringslagen?</li><li>Vilken av följande är en diskrimineringsgrund i svensk lag?</li><li>Vart kan man vända sig med en anmälan om diskriminering?</li><li>Från vilket år är barnkonventionen svensk lag?</li><li>Enligt barnkonventionen, vilken åldersgräns definierar ett barn?</li><li>Vad ska vara en primär utgångspunkt i beslut som rör barn?</li></ol>
 <p><a href="/medborgarskapsprov/en/">Practice all 80 questions</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>

@@ -13,4 +13,36 @@
 <p><audio controls controlsList="nodownload" preload="none" src="https://pub-fd12b4143a984bda80b345291e4b1868.r2.dev/audio/en/ch12.mp3" style="width:100%"></audio></p>
 <section><h2>A secular state</h2><p>Sweden is secular: state and religion are separate, laws apply to everyone, and freedom of religion is constitutionally protected.</p></section><section><h2>Church of Sweden and the state</h2><p>The Evangelical Lutheran Church of Sweden was the state church until separation on 1 January 2000. The monarch must still belong to it.</p></section><section><h2>A multi-religious society</h2><p>Alongside the Church of Sweden there are Catholic, Orthodox, free-church, Muslim, Jewish, Buddhist, Hindu and Sikh communities, and many non-religious people.</p></section><section><h2>Limits of religious freedom</h2><p>Freedom of religion protects belief and worship but does not override the law. Incitement and discrimination are banned; schooling is non-confessional.</p></section><section><h2>Church and burial fees</h2><p>Church members pay a church fee. Almost everyone pays a burial fee; the Church of Sweden runs cemeteries except in Stockholm and Tranås.</p></section><section><h2>Jews and national minorities</h2><p>Jews are one of Sweden&#x27;s five national minorities and Yiddish is a national minority language. There are synagogues in Stockholm, Gothenburg and Malmö.</p></section><section><h2>Islam in Sweden</h2><p>Islam is one of Sweden&#x27;s larger minority religions. Mosques and prayer rooms exist in many cities; Ramadan and Eid are widely observed.</p></section><section><h2>Non-religion and humanism</h2><p>Many Swedes use church rites without strong personal faith. Humanist organisations promote a secular, rights-based worldview and ceremonies.</p></section><h2>Sample questions</h2><ol><li>Vad betyder det att Sverige är en sekulär stat?</li><li>Vilken rättighet skyddas i grundlagen?</li><li>Vad innebär religionsfrihet?</li><li>När skildes Svenska kyrkan från staten?</li><li>Vilken tradition tillhör Svenska kyrkan?</li><li>Vem är Svenska kyrkans främste företrädare?</li><li>Var ligger Uppsala domkyrka?</li><li>Vem måste enligt grundlagen tillhöra Svenska kyrkan?</li><li>Vad betalar medlemmar i Svenska kyrkan utöver begravningsavgiften?</li><li>Vem betalar begravningsavgift i Sverige?</li></ol>
 <p><a href="/medborgarskapsprov/en/">Practice all 80 questions</a></p>
-<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer></body></html>
+<footer>© nordverk · Independent practice tool, not affiliated with UHR or Migrationsverket.</footer><script>window.NV_SITE='medborgarskapsprov';
+(function(){try{
+if(localStorage.getItem('nordverk-self')==='t')return;
+var SITE=window.NV_SITE||'unknown',start=Date.now(),visible=0,lastShow=document.hidden?0:Date.now(),interacted=false,sent=false;
+var events={},errors={},miss=[];
+function retention(){try{var today=new Date().toISOString().slice(0,10),first=localStorage.getItem('nv-first:'+SITE);
+ if(!first){localStorage.setItem('nv-first:'+SITE,today);return 'new'}
+ var age=Math.round((Date.parse(today)-Date.parse(first))/864e5);
+ return age===1?'d1':age===7?'d7':age===0?'new':'returning'}catch(e){return 'returning'}}
+var ret=retention();
+window.nvStats={
+ event:function(k,n){k=String(k).slice(0,80);events[k]=(events[k]||0)+(n||1);interacted=true},
+ error:function(k,n){k=String(k).slice(0,80);errors[k]=(errors[k]||0)+(n||1)},
+ searchMiss:function(t){if(t&&miss.length<10)miss.push(String(t).slice(0,40))},
+ complete:function(k){this.event('complete:'+k)},startTask:function(k){this.event('start:'+k)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('button,a,[role=button]');if(!el)return;interacted=true;
+ var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').replace(/\d+/g,'#').trim().slice(0,60);
+ if(/分享|share|dela|مشاركة|اشتراک|wadaag/i.test(label))window.nvStats.event('share-click');
+ else if(label)window.nvStats.event('click:'+label);
+},true);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(lastShow)visible+=Date.now()-lastShow;lastShow=0}
+ else lastShow=Date.now()});
+function flush(){if(sent)return;sent=true;
+ if(lastShow)visible+=Date.now()-lastShow;
+ var body=JSON.stringify({site:SITE,path:location.pathname,dwell:Math.round(visible/1000),interacted:interacted,events:events,errors:errors,searchMiss:miss,retention:ret,device:(Math.min(screen.width,screen.height)<600?'mobile':Math.min(screen.width,screen.height)<1024&&'ontouchstart'in window?'tablet':'desktop'),lang:(navigator.language||'').toLowerCase()});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('https://nordverk-stats.nordverk-app.workers.dev/collect',new Blob([body],{type:'application/json'})))return}catch(e){}
+ try{fetch('https://nordverk-stats.nordverk-app.workers.dev/collect',{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'application/json'}})}catch(e){}}
+window.addEventListener('pagehide',flush);
+}catch(e){}})();
+</script></body></html>
